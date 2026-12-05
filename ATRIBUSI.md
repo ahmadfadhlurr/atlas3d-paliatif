@@ -121,3 +121,10 @@ Data ini tidak boleh dipakai untuk mencoba mengenali atau menghubungi pasien.
 - Li PKT, Chow KM, Cho Y, dkk. ISPD peritonitis guideline recommendations: 2022 update on prevention and treatment. Perit Dial Int. 2022;42(2):110–53. https://doi.org/10.1177/08968608221080586
 - World Health Organization. Consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring. Geneva: WHO; 2021. https://www.who.int/publications/i/item/9789240031593
 - World Health Organization. Identifying common opportunistic infections among people with advanced HIV disease: policy brief. Geneva: WHO; 2023. https://www.who.int/publications/i/item/9789240084957
+
+
+## Perubahan versi 3 (5 Desember 2026): tekstur realistis
+
+- Permukaan 28 organ utama (paru per lobus dan utuh, jantung dan ruang-ruangnya, septum-katup, hati, ginjal, pankreas, limpa, belahan otak) diberi tekstur realistis dengan fitur AI Texturing **Meshy AI** (https://www.meshy.ai) oleh pengajar. Bentuk, ukuran, dan posisi organ tidak berubah: tekstur dipasang pada mesh asli (NIH 3D/HRA dan data pasien TCIA) lalu dikembalikan ke koordinat semula (selisih posisi 0 mm).
+- Tumor dan lesi data pasien, struktur skematik/ilustratif, area otak berkode warna, medula spinalis, pembuluh darah, tulang, dan kulit tetap memakai warna atlas agar maknanya tidak berubah.
+- Tekstur dikompres ke 1024 px (WebP) agar ringan dibuka di laptop dan ponsel; viewer menambahkan cahaya lingkungan lembut hanya untuk organ bertekstur.
