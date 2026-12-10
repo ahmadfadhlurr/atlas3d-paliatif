@@ -135,3 +135,10 @@ Data ini tidak boleh dipakai untuk mencoba mengenali atau menghubungi pasien.
 - 38 struktur pendukung kini bertekstur realistis Meshy AI (pembuluh darah toraks dan abdomen, vena porta dan hepatika, usus, omentum, hati rujukan, piramid dan pelvis ginjal, ureter, kandung kemih, lidah, mukosa mulut, gigi, mandibula, kelenjar ludah, tonsil, timus, dan trakea). Bentuk dan posisi tetap sama dengan model asli (selisih 0 mm).
 - Hilus paru, trakea-karina paket toraks, bronkus utama, bronkus lobaris-segmental, dan pembuluh iliaka tetap memakai warna atlas karena file Meshy-nya berupa model baru yang bentuknya berbeda dari model asli.
 - Susunan file baru: setiap paket terdiri dari berkas .gltf (struktur), .bin (geometri terkuantisasi, KHR_mesh_quantization), dan tekstur WebP bersama di folder `tekstur/`. Paket 5 tetap berkas .gltf.json lama. Berkas .gltf.json lama paket lain tidak dipakai lagi.
+
+## Perubahan versi 5 (10 Desember 2026): seluruh model bertekstur
+
+- Hilus paru, trakea-karina, bronkus utama, bronkus lobaris-segmental, dan pembuluh iliaka kini bertekstur Meshy AI (retekstur pada file asli, selisih posisi 0 mm).
+- Tulang dan kulit bertekstur Meshy AI: vertebra servikal, lumbal L2–L4, sakrum-koksigis, tulang belakang utuh, vertebra rujukan pembanding, tulang panggul, kulit badan sisi kanan, kulit kepala (paket aromaterapi), kulit lengan bawah-tangan kiri, dan kulit dinding perut. Bentuk dan posisi sama dengan model asli; kulit dinding perut dipotong sehingga hanya menutup regio dinding perut.
+- Vertebra torakal T1–T11 tetap berwarna atlas; ditambah 10 diskus intervertebralis torakal (bentuk disederhanakan, ditandai ilustratif).
+- Paket 5 kini memakai susunan file baru (.gltf + dua berkas .bin). Semua berkas .gltf.json lama tidak dipakai lagi. Berkas .bin dimuat dengan penanda versi agar peramban tidak memakai salinan lama.
