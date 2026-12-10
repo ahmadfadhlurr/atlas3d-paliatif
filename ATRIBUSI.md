@@ -128,3 +128,10 @@ Data ini tidak boleh dipakai untuk mencoba mengenali atau menghubungi pasien.
 - Permukaan 28 organ utama (paru per lobus dan utuh, jantung dan ruang-ruangnya, septum-katup, hati, ginjal, pankreas, limpa, belahan otak) diberi tekstur realistis dengan fitur AI Texturing **Meshy AI** (https://www.meshy.ai) oleh pengajar. Bentuk, ukuran, dan posisi organ tidak berubah: tekstur dipasang pada mesh asli (NIH 3D/HRA dan data pasien TCIA) lalu dikembalikan ke koordinat semula (selisih posisi 0 mm).
 - Tumor dan lesi data pasien, struktur skematik/ilustratif, area otak berkode warna, medula spinalis, pembuluh darah, tulang, dan kulit tetap memakai warna atlas agar maknanya tidak berubah.
 - Tekstur dikompres ke 1024 px (WebP) agar ringan dibuka di laptop dan ponsel; viewer menambahkan cahaya lingkungan lembut hanya untuk organ bertekstur.
+
+
+## Perubahan versi 4 (10 Desember 2026): struktur pendukung bertekstur dan susunan file baru
+
+- 38 struktur pendukung kini bertekstur realistis Meshy AI (pembuluh darah toraks dan abdomen, vena porta dan hepatika, usus, omentum, hati rujukan, piramid dan pelvis ginjal, ureter, kandung kemih, lidah, mukosa mulut, gigi, mandibula, kelenjar ludah, tonsil, timus, dan trakea). Bentuk dan posisi tetap sama dengan model asli (selisih 0 mm).
+- Hilus paru, trakea-karina paket toraks, bronkus utama, bronkus lobaris-segmental, dan pembuluh iliaka tetap memakai warna atlas karena file Meshy-nya berupa model baru yang bentuknya berbeda dari model asli.
+- Susunan file baru: setiap paket terdiri dari berkas .gltf (struktur), .bin (geometri terkuantisasi, KHR_mesh_quantization), dan tekstur WebP bersama di folder `tekstur/`. Paket 5 tetap berkas .gltf.json lama. Berkas .gltf.json lama paket lain tidak dipakai lagi.
