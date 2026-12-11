@@ -5,74 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas 3D Onkologi Paliatif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday teaching tool, calm and clinical
-   IDEA a radiology light box: a dark viewing stage beside a printed atlas key
-   PICTURE the live 3D model itself, filling the stage, structures clickable
-   COLOUR white sheet, graphite stage, one teal for controls, violet reserved for lesions
-   TYPE Public Sans 800 titles, Public Sans 400/600 text
-   LAYOUT laptop: stage 2/3 left, atlas key 1/3 right; phone: title, tabs, stage, key */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101314);--ink:light-dark(#141a1c,#e8eeee);--mute:light-dark(#5a6669,#9aa7aa);--line:light-dark(#dde3e4,#2a3133);--panel:light-dark(#f4f7f7,#171c1e);--stage:#15191b;--acc:light-dark(#0f6f73,#5cc8c9);--lesion:#9a1ed2}
+/* VOICE  tenang, hangat, klinis secukupnya: bagian dari web belajar Pelita
+   IDEA   meja belajar senja: model tubuh di atas alas bercahaya, kartu atlas di sampingnya
+   PICTURE model 3D itu sendiri di panggung krem-sage bercahaya, struktur bisa diklik
+   COLOUR Senja hangat: krem #F7F1E8, sage #3F7A4C, terakota #D9824B; ungu tetap khusus lesi
+   TYPE   Plus Jakarta Sans 800 judul, 500/600 isi
+   LAYOUT laptop: panggung 2/3 kiri, kartu atlas 1/3 kanan; HP: judul, tab, panggung, kartu */
+:root{color-scheme:light dark;--bg:light-dark(#F7F1E8,#16140F);--card:light-dark(#FFFFFF,#211E18);--ink:light-dark(#2A2620,#F1EBE1);--mute:light-dark(#6B6258,#B9AFA2);--line:light-dark(#EADFD0,#3A342B);--acc:light-dark(#3F7A4C,#7CC08A);--acc-ink:light-dark(#2F6A3D,#9AD6A6);--on-acc:light-dark(#fff,#0F1A12);--soft:light-dark(#E2EDDC,#24342A);--terra:light-dark(#D9824B,#F0A070);--terra-soft:light-dark(#FBE5D4,#3A2A1E);--peach:light-dark(#FCEBDA,#33271D);--lesion:light-dark(#7A16AC,#D9A6FF);--sh:0 1px 2px rgba(40,30,20,.05),0 8px 24px rgba(40,30,20,.07);--sh-h:0 2px 4px rgba(40,30,20,.06),0 14px 32px rgba(40,30,20,.11)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .band{padding:clamp(16px,2.6vw,32px) max(4vw,16px)}
-h1{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.lede{margin:0;color:var(--mute);max-width:70ch}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tabs button{font:600 15px/1 "Public Sans",sans-serif;padding:12px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.tabs button:focus-visible,.ctl button:focus-visible,.key input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 24px;max-width:1400px}
-.stage{position:sticky;top:12px;align-self:start;background:var(--stage);border-radius:14px;overflow:hidden;height:min(80svh,780px)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
-.ctl button{pointer-events:auto;font:600 14px/1 "Public Sans",sans-serif;min-height:40px;padding:10px 12px;border-radius:8px;border:1px solid #39444a;background:rgba(21,25,27,.82);color:#e8eeee;cursor:pointer}
-.ctl button[aria-pressed=true]{background:#e8eeee;color:#15191b}
-.pick{position:absolute;left:12px;top:12px;max-width:min(420px,calc(100% - 24px));background:rgba(21,25,27,.88);color:#e8eeee;border:1px solid #39444a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
-.pick b{display:block;font-size:15px}
-.pick .ill{color:#d9a6ff}
-.status{position:absolute;inset:0;display:grid;place-items:center;color:#9aa7aa;font-size:15px;pointer-events:none}
-.status[hidden],.pick[hidden]{display:none}
-.key{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;max-height:min(80svh,780px);overflow:auto;overscroll-behavior:contain}
-.key h2{font-size:20px;line-height:1.2;margin:0 0 6px}
-.key p{margin:0 0 12px;font-size:15px;color:var(--mute)}
-.grp{margin:14px 0 4px;font-weight:600;font-size:14px;color:var(--mute)}
-.row{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:8px;font-size:15px;cursor:pointer}
-.row:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
-.row input{width:20px;height:20px;accent-color:var(--acc);flex:none}
-.sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.2)}
-.tag{margin-left:auto;font-size:12px;color:var(--lesion);white-space:nowrap;flex:none}.row>span:not(.sw):not(.tag){flex:1 1 auto;min-width:0}.key{overflow-x:hidden}
-:root[data-theme=dark] .tag{color:#d9a6ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#d9a6ff}}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px 28px;max-width:1400px}
-.notes h3{font-size:17px;margin:0 0 4px}
-.notes p,.notes li{font-size:15px;color:var(--mute);margin:0}
+/* kepala halaman */
+.hero{position:relative;overflow:hidden;padding-bottom:18px}
+.hero::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,light-dark(#FCE3C8,#3A2A1E) 0%,transparent 68%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-140px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,light-dark(#E2EDDC,#24342A) 0%,transparent 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-weight:800;font-size:18px}
+.brand .sep{width:1px;height:26px;background:var(--line)}
+.brand .chip3d{font-size:13px;font-weight:700;color:var(--acc-ink);background:var(--soft);padding:5px 12px;border-radius:999px}
+.brand img{width:34px;height:auto;margin-left:auto}
+h1{font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.06;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:66ch}
+.how,.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.how li{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
+.how li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--terra-soft);color:light-dark(#8A3F14,#F6C9A8)}
+.how svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.legend{margin-top:10px}.legend li{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:500}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs button{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.2 "Plus Jakarta Sans",sans-serif;padding:6px 16px 6px 6px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}
+.tabs button .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none;transition:background .2s}
+.tabs button .ic svg{width:24px;height:24px}
+.tabs button:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 0 0 4px var(--soft),0 8px 18px color-mix(in srgb,var(--acc) 28%,transparent)}
+.tabs button[aria-selected=true] .ic{background:#FFFDF8}
+/* panggung 3D */
+.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 24px;max-width:1440px}
+.stage{position:sticky;top:12px;align-self:start;background:radial-gradient(110% 85% at 50% 22%,light-dark(#FFFDF8,#2B261E) 0%,light-dark(#F7EADA,#1C1915) 46%,light-dark(#E4EEDF,#16140F) 100%);border-radius:24px;overflow:hidden;height:min(80svh,780px);box-shadow:var(--sh)}
+.stage::before{content:"";position:absolute;left:50%;bottom:7%;width:58%;height:16%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(217,130,75,.22),rgba(240,160,112,.16)),transparent);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(light-dark(rgba(63,122,76,.10),rgba(124,192,138,.08)) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 60% at 50% 45%,transparent 40%,#000 100%);mask-image:radial-gradient(70% 60% at 50% 45%,transparent 40%,#000 100%);pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:1}
+.ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:2}
+.ctl button{pointer-events:auto;font:600 13px/1 "Plus Jakarta Sans",sans-serif;min-height:40px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;box-shadow:var(--sh);transition:background .2s,color .2s,border-color .2s}
+.ctl button:hover{border-color:var(--acc)}
+.ctl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pick{position:absolute;left:12px;top:12px;z-index:2;max-width:min(420px,calc(100% - 24px));background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:var(--sh-h)}
+.pick b{display:block;font-size:15px;color:var(--acc-ink);margin-bottom:2px}
+.pick .ill{color:var(--lesion);font-weight:600}
+.status{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;gap:12px;color:var(--mute);font-size:15px;font-weight:600;pointer-events:none}
+.status::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--acc);animation:putar 1s linear infinite;justify-self:center}
+@keyframes putar{to{transform:rotate(360deg)}}
+/* kartu atlas */
+.key{background:var(--card);border-radius:22px;padding:18px;align-self:start;max-height:min(80svh,780px);overflow:auto;overscroll-behavior:contain;box-shadow:var(--sh);overflow-x:hidden}
+.key h2{font-size:20px;line-height:1.25;margin:0 0 6px}
+.key p{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.grp{margin:16px 0 6px;font-weight:700;font-size:13px;color:var(--acc-ink);display:flex;align-items:center;gap:8px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;font-size:14px;cursor:pointer;transition:background .15s}
+.row:hover{background:var(--soft)}
+.row:has(input:not(:checked)){color:var(--mute)}
+.row input{width:20px;height:20px;accent-color:var(--acc);flex:none;cursor:pointer}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--lesion);background:light-dark(#F3E6FA,#2E2038);padding:2px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.row>span:not(.sw):not(.tag){flex:1 1 auto;min-width:0}
+/* catatan & kaki */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;max-width:1440px}
+.notes>div{border-radius:20px;padding:18px 20px;background:var(--soft)}
+.notes>div:nth-child(3n+2){background:var(--terra-soft)}
+.notes>div:nth-child(3n+3){background:var(--peach)}
+.notes h3{font-size:16px;margin:0 0 6px}
+.notes p,.notes li{font-size:14px;color:light-dark(#4A433B,#CFC6BA);margin:0 0 3px}
 .notes ul{margin:0;padding-left:18px}
-.notes a{color:var(--acc)}
+.notes a{color:var(--acc-ink)}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 footer p{margin:0 0 6px;max-width:110ch}
-footer a{color:var(--acc);overflow-wrap:anywhere}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:auto;height:62svh}.key{max-height:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+footer a{color:var(--acc-ink);overflow-wrap:anywhere}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:auto;height:62svh}.key{max-height:none}.brand img{margin-left:0}}
+@media(max-width:520px){.tabs button{font-size:13px;min-height:44px}.how li{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Mode sematan: dipakai bila Atlas dibuka di dalam iframe web KEP 503 (atau ?embed=1) */
 .embed body{overflow:hidden}
 .embed header.band,.embed #notes,.embed #foot,.embed #key{display:none}
 .embed .wrap{display:block;padding:0;max-width:none}
-.embed .stage{position:relative;top:0;height:100vh;height:100svh;border-radius:0}
+.embed .stage{position:relative;top:0;height:100vh;height:100svh;border-radius:0;box-shadow:none}
 .embed .ctl{left:6px;right:6px;bottom:6px;flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none;gap:4px}
-.embed .ctl button{flex:none;font-size:12px;min-height:32px;padding:6px 9px}
+.embed .ctl button{flex:none;font-size:12px;min-height:32px;padding:6px 10px}
 .embed .pick{left:6px;top:6px;font-size:13px;padding:8px 10px}
 </style>
 <script>try{if(window.self!==window.top||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}</script>
 </head>
 <body>
-<header class="band">
+<header class="band hero">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><use href="#lampu"/></svg>Pelita<span class="sep" aria-hidden="true"></span><span class="chip3d">Atlas tubuh 3D</span><img src="img/logo-stikes.webp" alt="Logo STIKes RS Husada" width="34" height="33"></div>
   <h1>Atlas 3D onkologi dan paliatif</h1>
-  <p class="lede">Model organ rujukan NIH 3D (Visible Human) yang digabung per topik kuliah. Putar dengan seret, perbesar dengan gulir atau cubit, klik struktur untuk melihat namanya, klik ganda untuk memusatkan kamera padanya. Warna pekat mengikuti konvensi atlas anatomi: arteri merah, vena biru, saraf kuning, kelenjar getah bening hijau, lesi ungu.</p>
+  <p class="lede">Organ rujukan NIH 3D (Visible Human) dan tumor nyata yang digabung per topik kuliah, bertekstur realistis. Hubungkan apa yang terjadi di dalam tubuh dengan keluhan dan asuhan pasien.</p>
+  <ul class="how" aria-label="Cara memakai">
+    <li><b><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></b>Seret untuk memutar</li>
+    <li><b><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5"/></svg></b>Gulir atau cubit untuk memperbesar</li>
+    <li><b><svg viewBox="0 0 24 24"><path d="M9 4v9l-2-2-2 2 5 6h7l2-7-6-2V4a1.5 1.5 0 0 0-3 0z"/></svg></b>Klik struktur untuk namanya</li>
+    <li><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></b>Klik ganda untuk memusatkan</li>
+  </ul>
+  <ul class="legend" aria-label="Konvensi warna">
+    <li><i style="background:#D6181E"></i>Arteri</li><li><i style="background:#2448C4"></i>Vena</li><li><i style="background:#FA960A"></i>Saraf</li><li><i style="background:#2EA042"></i>Kelenjar getah bening</li><li><i style="background:#8014B0"></i>Tumor dan lesi</li>
+  </ul>
   <div class="tabs" role="tablist" id="tabs"></div>
 </header>
 <main class="wrap">
@@ -96,6 +139,19 @@ footer a{color:var(--acc);overflow-wrap:anywhere}
 <section class="band notes" id="notes"></section>
 <footer class="band" id="foot"></footer>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F38B3C"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+<symbol id="lampu" viewBox="0 0 40 40"><circle cx="20" cy="15" r="13" fill="url(#gGlow)"/><path d="M20 4c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="url(#gFlame)"/><path d="M7 26h26c0 5-6 8-13 8S7 31 7 26z" fill="#C9743E"/><path d="M11 26c0-2 4-3 9-3s9 1 9 3" fill="#E59A5E"/><rect x="16" y="34" width="8" height="3" rx="1.5" fill="#A55A2C"/></symbol>
+<symbol id="o-paru" viewBox="0 0 40 40"><path d="M20 6v14" stroke="#C9A77A" stroke-width="3" stroke-linecap="round"/><path d="M18 14c-8 0-12 8-12 16 0 4 3 5 6 4 4-1 6-4 6-10z" fill="#F29BA3"/><path d="M22 14c8 0 12 8 12 16 0 4-3 5-6 4-4-1-6-4-6-10z" fill="#E8848E"/></symbol>
+<symbol id="o-jantung" viewBox="0 0 40 40"><path d="M20 34S6 25 6 15a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 19-14 19z" fill="#E05A5A"/><path d="M14 8c1-3 4-3 5 0M22 7v5" stroke="#3464CD" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="o-ginjal" viewBox="0 0 40 40"><path d="M14 8c-6 0-9 6-9 12s3 12 9 12c4 0 4-4 2-7-2-2-2-8 0-10 2-3 2-7-2-7z" fill="#B85450"/><path d="M26 8c6 0 9 6 9 12s-3 12-9 12c-4 0-4-4-2-7 2-2 2-8 0-10-2-3-2-7 2-7z" fill="#B85450"/><path d="M16 20h8" stroke="#F0CE5A" stroke-width="2.4"/></symbol>
+<symbol id="o-usus" viewBox="0 0 40 40"><path d="M10 30V12a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v14" stroke="#C48458" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 16h12M14 22h12" stroke="#E2A27A" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="3.2" fill="#8014B0"/></symbol>
+<symbol id="o-imun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#9FCFA9"/><g stroke="#4E8A5B" stroke-width="2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4"/></g><circle cx="20" cy="20" r="4" fill="#4E8A5B"/></symbol>
+<symbol id="o-saraf" viewBox="0 0 40 40"><circle cx="20" cy="9" r="6" fill="#F2A7B5"/><path d="M20 15v20M20 20l-8 6M20 20l8 6M20 28l-6 6M20 28l6 6" stroke="#F0B82E" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="o-tulang" viewBox="0 0 40 40"><g fill="#EFE3C8" stroke="#C9B38A" stroke-width="1.4"><rect x="13" y="4" width="14" height="6" rx="2.5"/><rect x="13" y="12" width="14" height="6" rx="2.5"/><rect x="13" y="20" width="14" height="6" rx="2.5"/><rect x="13" y="28" width="14" height="6" rx="2.5"/></g><path d="M20 4v30" stroke="#F0B82E" stroke-width="2"/><circle cx="27" cy="22" r="3.4" fill="#9A1ED2"/></symbol>
+<symbol id="o-hidung" viewBox="0 0 40 40"><path d="M14 30c-4-8-4-20 6-24 10 4 10 16 6 24" fill="#C3D9F2"/><path d="M20 10v14" stroke="#3464CD" stroke-width="2"/><circle cx="20" cy="26" r="3" fill="#8F7BE0"/></symbol>
+</defs></svg>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -178,14 +234,16 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stage = $("#stage"), cv = $("#cv"), pick = $("#pick"), status = $("#status");
 
-const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: false});
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x15191b);
+renderer.setClearColor(0x000000, 0);  // kanvas transparan: latar panggung diatur CSS (gaya Pelita)
+cv.setAttribute("role", "img");
+cv.setAttribute("aria-label", "Model 3D interaktif. Seret untuk memutar, gulir atau cubit untuk memperbesar, klik struktur untuk melihat namanya.");
 renderer.outputEncoding = THREE.sRGBEncoding;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 20);
 scene.add(camera);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x404850, 0.9));
+scene.add(new THREE.HemisphereLight(0xfffaf2, 0x8a7562, 0.95));
 // Lingkungan cahaya lembut untuk organ bertekstur realistis (tekstur Meshy, v3)
 if (THREE.RoomEnvironment) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; }
 const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
@@ -320,7 +378,8 @@ function load(pkg) {
     .catch(err => { status.textContent = "Model gagal dimuat (" + (err && err.message || err) + "). Muat ulang halaman."; });
 }
 
-$("#tabs").innerHTML = PKG.map(p => `<button type="button" role="tab" data-h="${p.hash}" aria-selected="false">${esc(p.tab)}</button>`).join("");
+const IKON_TAB = {toraks: "o-paru", nyeri: "o-saraf", abdomen: "o-usus", "gagal-jantung": "o-jantung", ppok: "o-paru", ggt: "o-ginjal", hiv: "o-imun", "rute-analgesik": "o-tulang", aromaterapi: "o-hidung"};
+$("#tabs").innerHTML = PKG.map(p => `<button type="button" role="tab" data-h="${p.hash}" aria-selected="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#${IKON_TAB[p.hash] || "o-paru"}"/></svg></span>${esc(p.tab)}</button>`).join("");
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (b) location.hash = b.dataset.h;
